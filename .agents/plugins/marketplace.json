@@ -1,0 +1,12 @@
+{
+  "name": "leanspec",
+  "interface": { "displayName": "leanspec" },
+  "plugins": [
+    {
+      "name": "leanspec",
+      "source": { "source": "local", "path": "./plugins/codex" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

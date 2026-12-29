@@ -1,0 +1,11 @@
+{
+  "name": "leanspec",
+  "owner": { "name": "oenomel87" },
+  "plugins": [
+    {
+      "name": "leanspec",
+      "source": "./plugins/claude",
+      "description": "형식 명세(Lean)를 기준으로 개발하고 검증 기준이 느슨해지지 않게 막는다"
+    }
+  ]
+}

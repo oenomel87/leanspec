@@ -1,0 +1,11 @@
+{
+  "name": "leanspec",
+  "version": "0.2.0",
+  "description": "형식 명세(Lean)를 기준으로 요구사항 도출, 명세 작성, 증명, 변경을 진행하고 검증 기준이 느슨해지지 않게 막는다",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "leanspec",
+    "shortDescription": "형식 명세(Lean) 중심 개발",
+    "category": "Developer Tools"
+  }
+}

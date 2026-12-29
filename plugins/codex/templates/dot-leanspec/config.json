@@ -1,0 +1,7 @@
+{
+  "protected": ["Spec/**", "Spec.lean", ".leanspec/config.json", ".leanspec/requirements.json", ".leanspec/gate.py"],
+  "ledger": ".leanspec/requirements.json",
+  "imports": ["Spec", "Impl", "Proof"],
+  "allow_unproved": false,
+  "build_timeout": 480
+}

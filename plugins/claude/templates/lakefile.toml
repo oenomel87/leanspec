@@ -1,0 +1,11 @@
+name = "spec"
+defaultTargets = ["Spec", "Impl", "Proof"]
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Impl"
+
+[[lean_lib]]
+name = "Proof"

@@ -1,0 +1,20 @@
+{
+  "description": "명세 파일 수정은 사람에게 묻고, 검사가 통과하지 않으면 종료를 막는다",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\" pre", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/gate.py\" hook", "timeout": 600 }
+        ]
+      }
+    ]
+  }
+}

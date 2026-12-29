@@ -1,0 +1,5 @@
+# 검증 기준을 바꾸는 파일은 정책을 결정하는 사람이 검토한다. leanspec은 이 검토를 대신하지 않는다.
+# 아래 `OWNER` 자리에 검토자의 계정이나 팀을 적고 주석을 푼다.
+# /Spec/        OWNER
+# /Spec.lean    OWNER
+# /.leanspec/   OWNER
