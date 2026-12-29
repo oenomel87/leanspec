@@ -116,6 +116,17 @@ class ClaudeGuardTest(unittest.TestCase):
         self.assertEqual(self.pre("Write", file_path=str(self.project / ".leanspec/.cache/seen")), "deny")
         self.assertIsNone(self.pre("Edit", file_path=str(self.project / "Impl/Approve.lean")))
 
+    def test_draft(self):
+        ledger = self.project / ".leanspec/requirements.json"
+        self.assertEqual(self.pre("Edit", file_path=str(ledger)), "ask")
+        data = json.loads(ledger.read_text())
+        data["properties"] = []
+        ledger.write_text(json.dumps(data, ensure_ascii=False))
+        for name in ["Spec/Domain.lean", "Spec/New.lean", ".leanspec/requirements.json"]:
+            self.assertIsNone(self.pre("Write", file_path=str(self.project / name)))
+        ledger.write_text("{broken")
+        self.assertEqual(self.pre("Edit", file_path=str(self.project / "Spec/Domain.lean")), "ask")
+
     def test_shell(self):
         for command in ["git add -A && git commit -m x", "python3 .leanspec/gate.py check"]:
             self.assertIsNone(self.pre("Bash", command=command))

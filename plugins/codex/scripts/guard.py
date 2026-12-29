@@ -3,6 +3,9 @@
 
   guard.py pre    PreToolUse: 편집 도구로 보호 파일을 고치려 하면 사용자에게 묻는다
 
+대장에 속성이 하나도 없으면 묻지 않는다. 명세를 처음 쓰는 초안 단계로 본다. 속성이 등록된 뒤에는
+명세가 증명의 기준으로 쓰이는 중이므로 묻는다.
+
 한 번 멈추게 할 뿐이고 승인을 기록하거나 강제하지 않는다. 셸로 파일을 고치는 것은 막지 못한다.
 명세 변경의 검토는 각 프로젝트의 절차(커밋, PR 승인, CODEOWNERS)가 맡는다.
 
@@ -37,6 +40,18 @@ def target(data):
     if not os.path.isabs(path):
         path = os.path.join(data.get("cwd") or os.getcwd(), path)
     return os.path.abspath(path)
+
+
+def has_properties(root, cfg):
+    """대장에 속성이 등록되어 있는가. 대장을 읽지 못하면 등록된 것으로 본다."""
+    path = os.path.join(root, cfg["ledger"])
+    if not os.path.exists(path):
+        return False
+    try:
+        with open(path, encoding="utf-8") as f:
+            return bool(json.load(f).get("properties"))
+    except (OSError, ValueError, AttributeError):
+        return True
 
 
 def in_cache(r):
@@ -83,10 +98,11 @@ def main():
     if not root:
         return 0
     r = gate.rel(root, path)
+    cfg = gate.load_config(root)
     if in_cache(r):
         decide("deny", CACHE_MSG)
-    elif gate.is_protected(root, gate.load_config(root), path) and not codex:
-        decide("ask", "%s 는 보호 파일이다(명세, 요구사항 대장, 설정). "
+    elif not codex and gate.is_protected(root, cfg, path) and has_properties(root, cfg):
+        decide("ask", "%s 는 보호 파일이다(명세, 요구사항 대장, 설정). 등록된 속성의 "
                       "검증 기준이 바뀌므로 사람이 내용을 확인해야 한다." % r)
     return 0
 
