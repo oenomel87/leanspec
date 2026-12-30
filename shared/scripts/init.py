@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """leanspec 프로젝트의 틀을 만든다.
 
-  init.py <대상 폴더> [--bare]
+  init.py <대상 폴더> [--bare] [--model]
 
---bare 를 주면 연봉 승인 예시 없이 빈 틀만 만든다. 이미 있는 파일은 덮어쓰지 않는다.
+--bare 를 주면 연봉 승인 예시 없이 빈 틀만 만든다. --model 을 주면 예시에 TLA+ 모델(Model/)을 더한다.
+이미 있는 파일은 덮어쓰지 않는다.
 """
 import json
 import os
@@ -35,6 +36,8 @@ def main(argv):
             parts = os.path.relpath(src, TEMPLATES).split(os.sep)
             r = "/".join(RENAME.get(p, p) for p in parts)
             if bare and r.startswith(EXAMPLE_ONLY):
+                continue
+            if r.startswith("Model/") and (bare or "--model" not in argv):
                 continue
             out = os.path.join(dest, r)
             if os.path.exists(out):

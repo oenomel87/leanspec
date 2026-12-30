@@ -28,7 +28,7 @@ PLAN = [
     ("shared/templates", "plugins/codex/templates"),
     ("shared/skills", "plugins/codex/skills"),
 ]
-# 역할 문서는 스킬의 참고 문서로도 넣는다. 에이전트를 쓸 수 없는 환경(Codex)에서 읽는다.
+# Codex에는 Claude Code처럼 전용 역할 에이전트 슬롯이 없으므로 역할 문서를 통합 스킬의 참고 문서로 넣는다.
 for _host in ("claude", "codex"):
     for _role in ("spec-reviewer", "prover"):
         PLAN.append(("shared/roles/%s.md" % _role,
